@@ -504,6 +504,8 @@ function swapHex(pos){if(selectedHex===-1){selectedHex=pos;renderHex();return}if
 window.addEventListener('hashchange',()=>{selectedConn=[];selectedHex=-1;render();window.scrollTo({top:0})});
 render();
 loadWordList();
+// Im Hintergrund vorladen. Bei einem Fehler versucht die Fotoprüfung es erneut.
+photoModel().catch(error=>console.warn('Bilderkennung konnte nicht vorgeladen werden.',error));
 </script>
 </body>
 </html>
